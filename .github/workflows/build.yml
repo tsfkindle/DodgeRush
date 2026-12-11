@@ -14,6 +14,7 @@ jobs:
       - name: Rebuild folders from flat file names
         run: |
           for f in *__*; do
+            [ -e "$f" ] || continue
             d=$(echo "$f" | sed 's|__|/|g')
             mkdir -p "$(dirname "$d")"
             mv "$f" "$d"
@@ -24,7 +25,8 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -37,4 +39,3 @@ jobs:
         with:
           name: DodgeRush-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          
