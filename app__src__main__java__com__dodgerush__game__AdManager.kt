@@ -16,14 +16,21 @@ import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
 /**
- * All ad unit IDs below are Google's official TEST ids. They are safe to click.
- * Before publishing, replace each one with your own ad unit id from AdMob.
+ * Debug builds (what you install while testing) use Google's TEST ads, which are safe to click.
+ * Release builds (what you publish on Google Play) use your real AdMob ad units.
  * NEVER click your own live ads: that can get your AdMob account banned.
  */
 object AdIds {
-    const val BANNER = "ca-app-pub-3940256099942544/6300978111"
-    const val INTERSTITIAL = "ca-app-pub-3940256099942544/1033173712"
-    const val REWARDED = "ca-app-pub-3940256099942544/5224354917"
+    private val debug = BuildConfig.DEBUG
+
+    val BANNER = if (debug) "ca-app-pub-3940256099942544/6300978111"
+    else "ca-app-pub-2344532731662276/6693728719"
+
+    val INTERSTITIAL = if (debug) "ca-app-pub-3940256099942544/1033173712"
+    else "ca-app-pub-2344532731662276/1441402030"
+
+    val REWARDED = if (debug) "ca-app-pub-3940256099942544/5224354917"
+    else "ca-app-pub-2344532731662276/2915807791"
 }
 
 class AdManager(private val activity: Activity) {
