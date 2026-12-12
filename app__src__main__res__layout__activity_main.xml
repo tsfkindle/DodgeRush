@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="#000000"
     android:orientation="vertical">
 
     <FrameLayout
@@ -19,18 +19,20 @@
             android:id="@+id/overlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#CC0F172A"
+            android:background="#99000000"
+            android:clickable="true"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="32dp">
+            android:padding="32dp"
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/titleText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dodge Rush"
-                android:textColor="#22D3EE"
-                android:textSize="40sp"
+                android:text="Level complete!"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -39,25 +41,86 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:text="Drag to dodge the blocks"
-                android:textColor="#E2E8F0"
-                android:textSize="18sp" />
+                android:text=""
+                android:textColor="#FFE066"
+                android:textSize="26sp" />
 
             <Button
-                android:id="@+id/btnPlay"
+                android:id="@+id/btnNext"
                 android:layout_width="220dp"
-                android:layout_height="wrap_content"
+                android:layout_height="52dp"
                 android:layout_marginTop="28dp"
-                android:text="Play" />
-
-            <Button
-                android:id="@+id/btnContinue"
-                android:layout_width="220dp"
-                android:layout_height="wrap_content"
-                android:text="Watch ad to continue"
-                android:visibility="gone" />
+                android:background="@drawable/btn_bg"
+                android:text="Next level"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp" />
         </LinearLayout>
     </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#55000000"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <Button
+            android:id="@+id/btnUndo"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_margin="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_bg"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="Undo"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnRestart"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_margin="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_bg"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="Restart"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnTube"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_margin="3dp"
+            android:layout_weight="1.2"
+            android:background="@drawable/btn_bg"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="+ Tube (ad)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnSound"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_margin="3dp"
+            android:layout_weight="1.1"
+            android:background="@drawable/btn_bg"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="Sound: On"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/bannerContainer"
